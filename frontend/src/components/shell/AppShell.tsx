@@ -11,9 +11,9 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 import { CopilotDock } from './CopilotDock';
 
 const BOTTOM_NAV = [
-  { to: '/app', label: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/app', label: 'Command Center', icon: LayoutDashboard, end: true },
   { to: '/app/twin', label: 'Twin', icon: Boxes },
-  { to: '/app/optimizer', label: 'AI', icon: BrainCircuit },
+  { to: '/app/optimizer', label: 'Optimizer', icon: BrainCircuit },
   { to: '/app/alerts', label: 'Alerts', icon: BellRing },
 ];
 

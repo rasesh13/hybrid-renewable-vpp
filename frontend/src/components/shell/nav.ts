@@ -17,9 +17,9 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/app', label: 'Overview', shortLabel: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/app', label: 'Command Center', shortLabel: 'Command Center', icon: LayoutDashboard, end: true },
   { to: '/app/twin', label: 'Digital Twin', shortLabel: 'Twin', icon: Boxes },
-  { to: '/app/optimizer', label: 'AI Optimizer', shortLabel: 'AI', icon: BrainCircuit },
+  { to: '/app/optimizer', label: 'Optimizer', shortLabel: 'Optimizer', icon: BrainCircuit },
   { to: '/app/battery', label: 'Battery Storage', shortLabel: 'Battery', icon: BatteryCharging },
   { to: '/app/grid', label: 'Grid & Load', shortLabel: 'Grid', icon: PlugZap },
   { to: '/app/scheduler', label: 'Scheduler', shortLabel: 'Schedule', icon: CalendarClock },
