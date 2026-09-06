@@ -18,12 +18,12 @@ const AppShell = lazy(() => import('./components/shell/AppShell').then(m => ({ d
 const OverviewPage = lazy(() => import('./pages/OverviewPage'));
 const DigitalTwinPage = lazy(() => import('./pages/DigitalTwinPage'));
 const OptimizerPage = lazy(() => import('./pages/OptimizerPage'));
-const RenewablesPage = lazy(() => import('./pages/RenewablesPage'));
 const BatteryPage = lazy(() => import('./pages/BatteryPage'));
 const GridPage = lazy(() => import('./pages/GridPage'));
 const SchedulerPage = lazy(() => import('./pages/SchedulerPage'));
 const AlertsPage = lazy(() => import('./pages/AlertsPage'));
 const ReportsPage = lazy(() => import('./pages/ReportsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 const FacilitiesSettings = lazy(() =>
   import('./components/dashboard/FacilitiesSettings').then(m => ({ default: m.FacilitiesSettings }))
 );
@@ -90,6 +90,7 @@ function AppRoutes() {
       <Route path="/" element={<Hero />} />
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/signup" element={<AuthPage mode="signup" />} />
+      <Route path="/contact" element={<Suspense fallback={<PageFallback fullPage message="Opening contact form…" />}><ContactPage /></Suspense>} />
 
       {/* Legacy deep-link redirects */}
       <Route path="/dashboard" element={user ? <Navigate to="/app" replace /> : <Navigate to="/login" replace state={{ from: '/app' }} />} />
@@ -111,7 +112,6 @@ function AppRoutes() {
         <Route path="carbon" element={<Navigate to="/app" replace />} />
         <Route path="gantt" element={<Navigate to="/app" replace />} />
         <Route path="optimizer" element={<SectionBoundary><Suspense fallback={<PageFallback />}><OptimizerPage /></Suspense></SectionBoundary>} />
-        <Route path="renewables" element={<SectionBoundary><Suspense fallback={<PageFallback />}><RenewablesPage /></Suspense></SectionBoundary>} />
         <Route path="battery" element={<SectionBoundary><Suspense fallback={<PageFallback />}><BatteryPage /></Suspense></SectionBoundary>} />
         <Route path="grid" element={<SectionBoundary><Suspense fallback={<PageFallback />}><GridPage /></Suspense></SectionBoundary>} />
         <Route path="scheduler" element={<SectionBoundary><Suspense fallback={<PageFallback />}><SchedulerPage /></Suspense></SectionBoundary>} />
